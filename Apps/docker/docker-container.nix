@@ -135,7 +135,6 @@ in
     "d /var/lib/docker/secrets 0700 root root -"
   ];
 
-  users.users.t.extraGroups = [ "docker" ];
 }
 
   # ------------------------------------------------------------

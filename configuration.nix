@@ -185,6 +185,7 @@
     playerctl
     lazygit
     lazydocker
+    docker-compose
     fzf
     wayscriber
     imagemagick 
@@ -192,6 +193,7 @@
     awww
     grim
     slurp
+    msmtp
 
     sl
     (pkgs.cava.override {
@@ -210,6 +212,7 @@
     xnviewmp
     gparted
     libreoffice
+    trivy
 
     bettercap
     ghidra-bin
