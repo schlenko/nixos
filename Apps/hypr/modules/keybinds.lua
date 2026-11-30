@@ -4,7 +4,7 @@ local vars = require("modules.vars")
 local mainMod = vars.mainMod
 
 section("binds.apps", function()
-    hl.bind(mainMod .. " +  Y",
+    hl.bind(mainMod .. " + Y",
         hl.dsp.exec_cmd(vars.terminal),
         { description = "Open terminal" })
 
