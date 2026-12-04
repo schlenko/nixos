@@ -194,6 +194,202 @@ box#camera{
     20%  { color: #000000; background: #57e389; }
     60%  { color: #000000; background: #57e389; }
     100% { color: #C4A7E7; background: transparent; }
+}* {
+    font-family: "Chivo", "Symbols Nerd Font", monospace;
+    font-weight: 800;
+    font-size: 13px;
+    color: #C4A7E7;
+    min-height: 0;
+}
+
+window#waybar {
+    background: transparent;
+    border: none;
+}
+
+window#waybar > box {
+    background: transparent;
+    border: none;
+    margin: 3px 0px 0px 0px;
+    padding: 0;
+}
+
+
+
+/* ---- five separate islands ---- */
+#wsgroup,
+#connectivity,
+#camera,
+#system,
+#date {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+box#wsgroup,
+box#connectivity,
+box#camera,
+box#system,
+box#date {
+    background: rgba(0, 0, 0, 0.01);
+    background-clip: padding-box;
+    border: 2px solid #3F3F42;
+    border-radius: 13px;
+    padding: 0px 20px;
+    margin: 0px;
+    min-height: 25px;
+}
+box#system,
+box#date {
+    margin-left: 120px;
+}
+box#camera{
+    margin-left: 120px;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#workspaces {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ---- workspaces ---- */
+#workspaces button {
+    padding: 0px 1px;
+    margin: 3px 2px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: #5b4950;
+}
+
+#workspaces button.active {
+    border: none;
+    border-bottom: 2px solid #C4A7E7;
+    background: transparent;
+    box-shadow: none;
+}
+
+#workspaces button:hover {
+    background: transparent;
+    box-shadow: none;
+}
+
+#workspaces button.urgent {
+    background: transparent;
+}
+
+#workspaces button.urgent {
+    background: #5b4950;
+}
+
+/* ---- left side ---- */
+#custom-cpucat {
+    font-family: "Waycat";
+    font-weight: normal;
+    font-size: 32px;
+    color: #ffffff;
+
+    padding: 0 8px;
+    margin: 0px 0px 0px 8px;
+    margin-top: -6px;
+    margin-bottom: -6px;
+}
+
+/* ---- uniform spacing for every module in the center and right islands ---- */
+#network,
+#bluetooth,
+#mpris
+,
+#wireplumber,
+#backlight,
+#battery {
+    padding: 0 10px;
+    margin: 3px 4px;
+    border-radius: 10px;
+}
+#clock {
+    margin: 0 8px;
+    padding: 0;
+}
+#network {
+    margin: 0 8px 0 8px;
+}
+
+/* ---- center island ---- */
+#network.disconnected,
+#network.disabled,
+#bluetooth.off,
+#bluetooth.disabled {
+    opacity: 0.5;
+}
+
+#mpris.playing {
+    color: #c4a7e7;
+}
+
+#mpris.paused {
+    opacity: 0.5;
+}
+
+/* ---- right side ---- */
+#battery.warning {
+    background: rgba(244, 246, 119, 0.293);
+    padding: 1px 8px;
+}
+
+#battery.critical {
+    background: rgba(255, 0, 72, 0.534);
+    padding: 1px 8px;
+}
+
+#wireplumber.muted {
+    opacity: 0.6;
+}
+
+#custom-power {
+    padding: 0 6px;
+}
+
+ #pulseaudio.microphone {
+    margin: 0 16px 0 16px;
+}
+
+#pulseaudio.microphone.source-muted {
+    color: #ff5577;
+}
+
+/* ---- updates indicator (dimming is done in the script via pango alpha) ---- */
+#custom-updates {
+    margin: 0px 24px 0px 8px;
+    padding: 0;
+}
+
+#custom-updates.pending {
+    color: #a6e3a1;
+}
+/* ---- plug / unplug flash ---- */
+@keyframes battery-plug {
+    0%   { color: #C4A7E7; background: transparent; }
+    20%  { color: #000000; background: #57e389; }
+    60%  { color: #000000; background: #57e389; }
+    100% { color: #C4A7E7; background: transparent; }
 }
 
 @keyframes battery-unplug {
@@ -226,4 +422,62 @@ box#camera{
 #custom-camera.enabled {
     color: #a6e3a1;
     margin: 0 10px 0px 10px;
+}
+
+#custom-vpn {
+    margin: 0 8px;
+    padding: 0;
+}
+
+#custom-vpn.disconnected {
+    opacity: 0.5;
+}
+
+#custom-vpn.connected {
+    color: #57e389;
+}
+
+@keyframes battery-unplug {
+    0%   { color: #C4A7E7; background: transparent; }
+    20%  { color: #000000; background: #ff5577; }
+    60%  { color: #000000; background: #ff5577; }
+    100% { color: #C4A7E7; background: transparent; }
+}
+
+#battery.charging,
+#battery.plugged {
+    animation-name: battery-plug;
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+}
+
+#battery.discharging {
+    animation-name: battery-unplug;
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+}
+
+#custom-camera.disabled {
+    color: #ff5577;
+    margin: 0 20px 0px 16px;
+}
+
+#custom-camera.enabled {
+    color: #a6e3a1;
+    margin: 0 10px 0px 10px;
+}
+
+#custom-vpn {
+    margin: 0 16px 0 16px;
+    padding: 0;
+}
+
+#custom-vpn.disconnected {
+    opacity: 0.5;
+}
+
+#custom-vpn.connected {
+    color: #57e389;
 }

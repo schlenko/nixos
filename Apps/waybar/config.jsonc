@@ -43,7 +43,8 @@
     "orientation": "horizontal",
     "modules": [
         "custom/camera",
-        "pulseaudio#microphone"
+        "pulseaudio#microphone",
+        "custom/vpn"
     ]
 },
 
@@ -198,6 +199,12 @@
     "format": "{}",
     "tooltip": true,
     "on-click": "bash ~/.config/waybar/scripts/camera.sh toggle"
-  }
+  },
+
+  "custom/vpn": {
+  "exec": "bash ~/.config/waybar/scripts/vpn.sh",
+  "return-type": "json",
+  "format": "{}"
+}
 
 }
