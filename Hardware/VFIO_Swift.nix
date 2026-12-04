@@ -4,9 +4,37 @@
   boot.kernelParams = [
     "intel_iommu=on"
     "iommu=pt"
-    "vfio-pci.ids=10de:25ac,10de:2291"
     "kvmfr.static_size_mb=64"
   ];
+
+  # Early in boot: decide who gets the GPU based on /var/lib/gpu-mode
+  #   vfio   -> vfio-pci (VM)
+  #   nvidia -> left alone, NVIDIA driver binds as normal
+  #   other  -> default: nothing binds the GPU
+  boot.initrd.systemd.services.gpu-mode-vfio = {
+    description = "Choose GPU driver based on requested mode";
+    wantedBy = [ "initrd.target" ];
+    after = [ "initrd-root-fs.target" ];
+    before = [ "initrd-switch-root.target" ];
+    unitConfig.DefaultDependencies = false;
+    serviceConfig.Type = "oneshot";
+    script = ''
+      mode="$(cat /sysroot/var/lib/gpu-mode 2>/dev/null)"
+      case "$mode" in
+        vfio)   override=vfio-pci ;;
+        nvidia) override="" ;;
+        *)      override=none ;;
+      esac
+
+      if [ -n "$override" ]; then
+        for d in 0000:01:00.0 0000:01:00.1; do
+          [ -e /sys/bus/pci/devices/$d/driver ] && echo $d > /sys/bus/pci/devices/$d/driver/unbind
+          echo "$override" > /sys/bus/pci/devices/$d/driver_override
+          [ "$override" = vfio-pci ] && echo $d > /sys/bus/pci/drivers_probe
+        done
+      fi
+    '';
+  };
 
   boot.initrd.kernelModules = [
     "vfio_pci"

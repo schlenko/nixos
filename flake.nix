@@ -42,11 +42,12 @@
           ./Apps/docker/docker-container.nix
           ./Apps/Packages/dotnet.nix 
           ./Apps/Packages/photocraft.nix 
+          ./Hardware/boot-style.nix
+
 
           ./Hardware/hardware-configuration.nix
           ./Hardware/VFIO_Swift.nix
-          ./Hardware/boot-style.nix
-        #  ./Hardware/Nvidia.nix
+          ./Hardware/Nvidia.nix
 
           ./Hardware/display-scaling.nix
 

@@ -244,7 +244,11 @@
     };
   };
 
-
+  systemd.services.gpu-mode-reset = {
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig.Type = "oneshot";
+    script = "rm -f /var/lib/gpu-mode";
+  };
 
   programs.hyprlock.enable = true;
 
