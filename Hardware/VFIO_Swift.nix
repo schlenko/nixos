@@ -7,30 +7,27 @@
     "kvmfr.static_size_mb=64"
   ];
 
-  # Early in boot: decide who gets the GPU based on /var/lib/gpu-mode
-  #   vfio   -> vfio-pci (VM)
-  #   nvidia -> left alone, NVIDIA driver binds as normal
-  #   other  -> default: nothing binds the GPU
+
+    # Early in boot: if /var/lib/gpu-mode says "vfio", reserve the GPU for the VM.
+  # Anything else (including no file) = Nvidia, the GPU is left alone.
   boot.initrd.systemd.services.gpu-mode-vfio = {
-    description = "Choose GPU driver based on requested mode";
+    description = "Reserve GPU for VFIO if requested";
     wantedBy = [ "initrd.target" ];
     after = [ "initrd-root-fs.target" ];
     before = [ "initrd-switch-root.target" ];
     unitConfig.DefaultDependencies = false;
     serviceConfig.Type = "oneshot";
     script = ''
-      mode="$(cat /sysroot/var/lib/gpu-mode 2>/dev/null)"
-      case "$mode" in
-        vfio)   override=vfio-pci ;;
-        nvidia) override="" ;;
-        *)      override=none ;;
-      esac
+      mode="$(cat /sysroot/var/lib/gpu-mode 2>/dev/null || true)"
+      echo "gpu-mode: requested='$mode'"
 
-      if [ -n "$override" ]; then
+      if [ "$mode" = vfio ]; then
         for d in 0000:01:00.0 0000:01:00.1; do
-          [ -e /sys/bus/pci/devices/$d/driver ] && echo $d > /sys/bus/pci/devices/$d/driver/unbind
-          echo "$override" > /sys/bus/pci/devices/$d/driver_override
-          [ "$override" = vfio-pci ] && echo $d > /sys/bus/pci/drivers_probe
+          if [ -e /sys/bus/pci/devices/$d/driver ]; then
+            echo $d > /sys/bus/pci/devices/$d/driver/unbind || echo "gpu-mode: unbind $d failed"
+          fi
+          echo vfio-pci > /sys/bus/pci/devices/$d/driver_override || echo "gpu-mode: override $d failed"
+          echo $d > /sys/bus/pci/drivers_probe || echo "gpu-mode: probe $d failed"
         done
       fi
 
