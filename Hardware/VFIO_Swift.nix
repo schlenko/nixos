@@ -33,6 +33,8 @@
           [ "$override" = vfio-pci ] && echo $d > /sys/bus/pci/drivers_probe
         done
       fi
+
+      exit 0
     '';
   };
 

@@ -239,28 +239,26 @@ end)
 -- FN Buttons
 section("binds.media", function()
     hl.bind("XF86AudioMute",
-        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),
+        hl.dsp.exec_cmd("swayosd-client --output-volume mute-toggle"),
         { description = "Mute volume" })
 
     hl.bind("XF86AudioLowerVolume",
-        hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),
+        hl.dsp.exec_cmd("swayosd-client --output-volume lower"),
         { description = "Volume down" })
 
     hl.bind("XF86AudioRaiseVolume",
-        hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"),
+        hl.dsp.exec_cmd("swayosd-client --output-volume raise"),
         { description = "Volume up" })
 
     hl.bind("XF86Launch6",
-        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
+        hl.dsp.exec_cmd("swayosd-client --input-volume mute-toggle"),
         { description = "Mute microphone" })
 
     hl.bind("XF86MonBrightnessDown",
-        hl.dsp.exec_cmd("brightnessctl set 5%-"),
+        hl.dsp.exec_cmd("swayosd-client --brightness lower"),
         { description = "Brightness down" })
 
     hl.bind("XF86MonBrightnessUp",
-        hl.dsp.exec_cmd("brightnessctl set 5%+"),
+        hl.dsp.exec_cmd("swayosd-client --brightness raise"),
         { description = "Brightness up" })
-
-    
 end)

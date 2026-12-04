@@ -22,7 +22,7 @@ section("gestures", function()
         fingers = 3,
         direction = "down",
         action = function()
-            exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle")
+            exec("swayosd-client --output-volume mute-toggle")
         end,
     })
 
@@ -48,15 +48,9 @@ section("gestures", function()
                     movement = movement - steps * sensitivity
 
                     if steps > 0 then
-                        exec(
-                            "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "
-                            .. steps .. "%+"
-                        )
+                        exec("swayosd-client --output-volume +" .. steps)
                     else
-                        exec(
-                            "wpctl set-volume @DEFAULT_AUDIO_SINK@ "
-                            .. math.abs(steps) .. "%-"
-                        )
+                        exec("swayosd-client --output-volume=-" .. math.abs(steps))
                     end
                 end
             end,
@@ -93,11 +87,9 @@ section("gestures", function()
                         brightness_movement - steps * brightness_sensitivity
 
                     if steps > 0 then
-                        exec("brightnessctl set " .. steps .. "%+")
+                        exec("swayosd-client --brightness +" .. steps)
                     else
-                        exec(
-                            "brightnessctl set " .. math.abs(steps) .. "%-"
-                        )
+                        exec("swayosd-client --brightness=-" .. math.abs(steps))
                     end
                 end
             end,
@@ -108,36 +100,45 @@ section("gestures", function()
         },
     })
 
-end)
--- SUPER + 3 fingers vertical: browser-style zoom
--- up = zoom in, down = zoom out
-local zoom = 1.0
-local zoom_rate = 0.04   -- zoom ratio change per unit of finger movement
-local zoom_max = 10.0
+    -- SUPER + 3 fingers vertical: browser-style zoom
+    -- up = zoom in, down = zoom out
+    local zoom = 1.0
+    local zoom_rate = 0.04   -- zoom ratio change per unit of finger movement
+    local zoom_max = 10.0
+    local zoom_osd_sent = 1.0
 
-local function set_zoom(z)
-    z = math.max(1.0, math.min(z, zoom_max))
-    if z == zoom then return end   -- skip redundant updates at the limits
-    zoom = z
-    hl.config({ cursor = { zoom_factor = zoom } })
-end
+    local function set_zoom(z)
+        z = math.max(1.0, math.min(z, zoom_max))
+        if z == zoom then return end   -- skip redundant updates at the limits
+        zoom = z
+        hl.config({ cursor = { zoom_factor = zoom } })
 
-safe(hl.gesture, {
-    fingers = 3,
-    direction = "vertical",
-    mods = "SUPER",
+        -- OSD: only update every 0.1x so we don't spawn a process per event
+        if math.abs(zoom - zoom_osd_sent) >= 0.1 or zoom == 1.0 or zoom == zoom_max then
+            zoom_osd_sent = zoom
+            exec(string.format(
+                'swayosd-client --custom-progress %.2f --custom-progress-text "Zoom %.1fx" --custom-icon zoom-in',
+                (zoom - 1.0) / (zoom_max - 1.0), zoom
+            ))
+        end
+    end
 
-    action = {
-        start = function(e) end,
+    safe(hl.gesture, {
+        fingers = 3,
+        direction = "vertical",
+        mods = "SUPER",
 
-        update = function(e)
-            -- exponential: equal finger travel = equal zoom ratio
-            set_zoom(zoom * math.exp(-e.delta.y * zoom_rate))
-        end,
+        action = {
+            start = function(e) end,
 
-        finish = function(e) end,
-    },
-})
+            update = function(e)
+                -- exponential: equal finger travel = equal zoom ratio
+                set_zoom(zoom * math.exp(-e.delta.y * zoom_rate))
+            end,
+
+            finish = function(e) end,
+        },
+    })
 
     -- SUPER + 3 fingers horizontal: color temperature (hyprsunset)
     -- right = cooler (towards 6000 K, neutral), left = warmer
@@ -152,10 +153,14 @@ safe(hl.gesture, {
         temp = math.max(temp_min, math.min(t, temp_max))
 
         local snapped = math.floor(temp / temp_step + 0.5) * temp_step
-        if snapped == temp_sent then return end   -- avoid spawning hyprctl needlessly
+        if snapped == temp_sent then return end   -- avoid spawning processes needlessly
         temp_sent = snapped
 
         exec("hyprctl hyprsunset temperature " .. snapped)
+        exec(string.format(
+            'swayosd-client --custom-progress %.2f --custom-progress-text "%d K" --custom-icon weather-clear-night',
+            (snapped - temp_min) / (temp_max - temp_min), snapped
+        ))
     end
 
     safe(hl.gesture, {
@@ -173,3 +178,5 @@ safe(hl.gesture, {
             finish = function(e) end,
         },
     })
+
+end)

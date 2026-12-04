@@ -1,0 +1,43 @@
+window#osd {
+  padding: 12px 20px;
+  border-radius: 0;
+  border: 2px solid #3f3f42;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+window#osd #container {
+  margin: 16px;
+}
+
+window#osd image,
+window#osd label {
+  color: #C4A7E7;
+  font-family: "Chivo";
+  font-weight: 800;
+}
+
+window#osd progressbar:disabled,
+window#osd image:disabled {
+  opacity: 0.5;
+}
+
+window#osd progressbar {
+  min-height: 6px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+}
+
+window#osd trough {
+  min-height: inherit;
+  border-radius: 0;
+  border: none;
+  background: rgba(196, 167, 231, 0.2);
+}
+
+window#osd progress {
+  min-height: inherit;
+  border-radius: 0;
+  border: none;
+  background: #C4A7E7;
+}

@@ -11,6 +11,7 @@ section("layer rules", function()
         { match = { namespace = "logout_dialog" },              blur = true, ignore_alpha = 0 },
         { match = { namespace = "waybar" },                     blur = true, ignore_alpha = 0, animation = "slide" },
         { match = { namespace = "latto-island" },               blur = true, ignore_alpha = 0, animation = "slide" },
+        { match = { namespace = "swayosd" }, blur = true, ignore_alpha = 0 },
 
     }
     for _, rule in ipairs(rules) do

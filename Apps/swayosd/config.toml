@@ -1,0 +1,5 @@
+[server]
+# 0.0 = top of screen, 1.0 = bottom. 0.85 is "a bit below center, near the bottom"
+top_margin = 0.85
+max_volume = 100
+show_percentage = true
