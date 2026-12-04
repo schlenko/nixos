@@ -196,7 +196,7 @@ section("gestures", function()
     end
 
     safe(hl.gesture, {
-        fingers = 3,
+        fingers = 4,
         direction = "horizontal",
         mods = "SUPER",
 
