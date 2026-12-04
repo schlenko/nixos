@@ -1,6 +1,6 @@
 window#osd {
   padding: 12px 24px;
-  border-radius: 999px;
+  border-radius: 50px;
   border: 2px solid #3f3f42;
   background: rgba(0, 0, 0, 0.1);
 }
@@ -12,6 +12,7 @@ window#osd #container {
 window#osd image,
 window#osd label {
   color: #C4A7E7;
+  
   font-family: "Chivo";
   font-weight: 800;
 }
@@ -22,7 +23,7 @@ window#osd image:disabled {
 }
 
 window#osd progressbar {
-  min-height: 8px;
+  min-height: 4px;
   border-radius: 999px;
   background: transparent;
   border: none;

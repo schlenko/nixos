@@ -21,8 +21,6 @@ in
   home.homeDirectory = "/home/t";
   home.stateVersion = "25.11";
 
-  fonts.fontconfig.enable = true;
-
   imports = [
     (appsPath + "/gtk-3.0/nemo.nix")
   ];
@@ -70,6 +68,8 @@ in
     pkgs.mako
     pkgs.libnotify
     pkgs.awww
+
+    pkgs.google-fonts
     pkgs.nerd-fonts.symbols-only
   ];
 
@@ -151,6 +151,15 @@ in
     };
     Install.WantedBy = [ "graphical-session.target" ];
   };
+
+fonts.fontconfig = {
+  enable = true;
+  defaultFonts = {
+    sansSerif = [ "IBM Plex Sans" ];
+    serif = [ "IBM Plex Serif" ];
+    monospace = [ "IBM Plex Mono" ];
+  };
+};
 
   home.file.".config/hypr".source = link "hypr";
   home.file.".config/kitty".source = link "kitty";
