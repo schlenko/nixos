@@ -1,3 +1,4 @@
+
 local util = require("modules.util")
 local section, safe, exec = util.section, util.safe, util.exec
 
@@ -26,9 +27,27 @@ section("gestures", function()
         end,
     })
 
-    -- 4 fingers: smooth volume control
+    -- 4 fingers: throttled volume control
     local sensitivity = 5
-    local movement = 0
+    local volume_movement = 0
+    local volume_update_interval = 10
+    local last_volume_update = 0
+
+    local function apply_volume()
+        local steps = math.floor(volume_movement / sensitivity)
+
+        if steps == 0 then
+            return
+        end
+
+        volume_movement = volume_movement - steps * sensitivity
+
+        if steps > 0 then
+            exec("swayosd-client --output-volume +" .. steps)
+        else
+            exec("swayosd-client --output-volume=-" .. math.abs(steps))
+        end
+    end
 
     safe(hl.gesture, {
         fingers = 4,
@@ -36,35 +55,50 @@ section("gestures", function()
 
         action = {
             start = function(e)
-                movement = 0
+                volume_movement = 0
+                last_volume_update = e.time_ms
             end,
 
             update = function(e)
-                movement = movement - e.delta.y
+                volume_movement = volume_movement - e.delta.y
 
-                local steps = math.floor(movement / sensitivity)
-
-                if steps ~= 0 then
-                    movement = movement - steps * sensitivity
-
-                    if steps > 0 then
-                        exec("swayosd-client --output-volume +" .. steps)
-                    else
-                        exec("swayosd-client --output-volume=-" .. math.abs(steps))
-                    end
+                if e.time_ms - last_volume_update >= volume_update_interval then
+                    apply_volume()
+                    last_volume_update = e.time_ms
                 end
             end,
 
             finish = function(e)
-                movement = 0
+                apply_volume()
+                volume_movement = 0
             end,
         },
     })
 
-    -- 4 fingers: smooth brightness control
-    -- Right increases brightness; left decreases it.
+    -- 4 fingers: throttled brightness control
     local brightness_sensitivity = 5
     local brightness_movement = 0
+    local brightness_update_interval = 10
+    local last_brightness_update = 0
+
+    local function apply_brightness()
+        local steps = math.floor(
+            brightness_movement / brightness_sensitivity
+        )
+
+        if steps == 0 then
+            return
+        end
+
+        brightness_movement =
+            brightness_movement - steps * brightness_sensitivity
+
+        if steps > 0 then
+            exec("swayosd-client --brightness +" .. steps)
+        else
+            exec("swayosd-client --brightness=-" .. math.abs(steps))
+        end
+    end
 
     safe(hl.gesture, {
         fingers = 4,
@@ -73,49 +107,47 @@ section("gestures", function()
         action = {
             start = function(e)
                 brightness_movement = 0
+                last_brightness_update = e.time_ms
             end,
 
             update = function(e)
-                brightness_movement = brightness_movement + e.delta.x
+                brightness_movement =
+                    brightness_movement + e.delta.x
 
-                local steps = math.floor(
-                    brightness_movement / brightness_sensitivity
-                )
+                if e.time_ms - last_brightness_update >=
+                    brightness_update_interval then
 
-                if steps ~= 0 then
-                    brightness_movement =
-                        brightness_movement - steps * brightness_sensitivity
-
-                    if steps > 0 then
-                        exec("swayosd-client --brightness +" .. steps)
-                    else
-                        exec("swayosd-client --brightness=-" .. math.abs(steps))
-                    end
+                    apply_brightness()
+                    last_brightness_update = e.time_ms
                 end
             end,
 
             finish = function(e)
+                apply_brightness()
                 brightness_movement = 0
             end,
         },
     })
 
     -- SUPER + 3 fingers vertical: browser-style zoom
-    -- up = zoom in, down = zoom out
     local zoom = 1.0
-    local zoom_rate = 0.04   -- zoom ratio change per unit of finger movement
+    local zoom_rate = 0.04
     local zoom_max = 10.0
     local zoom_osd_sent = 1.0
 
     local function set_zoom(z)
         z = math.max(1.0, math.min(z, zoom_max))
-        if z == zoom then return end   -- skip redundant updates at the limits
+        if z == zoom then return end
+
         zoom = z
         hl.config({ cursor = { zoom_factor = zoom } })
 
-        -- OSD: only update every 0.1x so we don't spawn a process per event
-        if math.abs(zoom - zoom_osd_sent) >= 0.1 or zoom == 1.0 or zoom == zoom_max then
+        if math.abs(zoom - zoom_osd_sent) >= 0.1
+            or zoom == 1.0
+            or zoom == zoom_max then
+
             zoom_osd_sent = zoom
+
             exec(string.format(
                 'swayosd-client --custom-progress %.2f --custom-progress-text "Zoom %.1fx" --custom-icon zoom-in',
                 (zoom - 1.0) / (zoom_max - 1.0), zoom
@@ -132,7 +164,6 @@ section("gestures", function()
             start = function(e) end,
 
             update = function(e)
-                -- exponential: equal finger travel = equal zoom ratio
                 set_zoom(zoom * math.exp(-e.delta.y * zoom_rate))
             end,
 
@@ -140,12 +171,11 @@ section("gestures", function()
         },
     })
 
-    -- SUPER + 3 fingers horizontal: color temperature (hyprsunset)
-    -- right = cooler (towards 6000 K, neutral), left = warmer
+    -- SUPER + 3 fingers horizontal: color temperature
     local temp_min = 1500
-    local temp_max = 6000          -- hyprsunset's neutral / identity value
-    local temp_rate = 10           -- Kelvin per unit of finger movement
-    local temp_step = 50           -- only apply in 50 K steps
+    local temp_max = 6000
+    local temp_rate = 10
+    local temp_step = 50
     local temp = temp_max
     local temp_sent = temp_max
 
@@ -153,10 +183,12 @@ section("gestures", function()
         temp = math.max(temp_min, math.min(t, temp_max))
 
         local snapped = math.floor(temp / temp_step + 0.5) * temp_step
-        if snapped == temp_sent then return end   -- avoid spawning processes needlessly
+
+        if snapped == temp_sent then return end
         temp_sent = snapped
 
         exec("hyprctl hyprsunset temperature " .. snapped)
+
         exec(string.format(
             'swayosd-client --custom-progress %.2f --custom-progress-text "%d K" --custom-icon weather-clear-night',
             (snapped - temp_min) / (temp_max - temp_min), snapped

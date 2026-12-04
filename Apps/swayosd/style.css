@@ -1,44 +1,66 @@
 window#osd {
-  padding: 12px 24px;
+  padding: 2px 6px;
   border-radius: 50px;
-  border: 2px solid #3f3f42;
+  border: 1px solid #3f3f42;
   background: rgba(0, 0, 0, 0.1);
 }
 
 window#osd #container {
-  margin: 16px;
+  margin: 1px;
+  padding: 0;
 }
 
-window#osd image,
+window#osd image {
+  color: #C4A7E7;
+  -gtk-icon-size: 4px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+}
+
 window#osd label {
   color: #C4A7E7;
-  
   font-family: "Chivo";
   font-weight: 800;
+  font-size: 18px;
+  padding: 0;
+  margin: 0;
 }
 
+/* Disabled elements */
 window#osd progressbar:disabled,
 window#osd image:disabled {
   opacity: 0.5;
 }
 
+/* Progress bar */
 window#osd progressbar {
-  min-height: 4px;
-  border-radius: 999px;
-  background: transparent;
+  min-width: 40px;
+  min-height: 2px;
+  padding: 0;
+  margin: 0;
   border: none;
+  background: transparent;
 }
 
+/* Background track */
 window#osd trough {
-  min-height: inherit;
-  border-radius: 999px;
+  min-height: 2px;
+  padding: 0;
+  margin: 0;
   border: none;
+  border-radius: 999px;
   background: rgba(196, 167, 231, 0.1);
 }
 
+/* Filled bar */
 window#osd progress {
-  min-height: inherit;
-  border-radius: 999px;
+  min-height: 2px;
+  padding: 0;
+  margin: 0;
   border: none;
+  border-radius: 999px;
   background: #C4A7E7;
 }
