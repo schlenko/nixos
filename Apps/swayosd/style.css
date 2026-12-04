@@ -1,6 +1,6 @@
 window#osd {
-  padding: 12px 20px;
-  border-radius: 0;
+  padding: 12px 24px;
+  border-radius: 999px;
   border: 2px solid #3f3f42;
   background: rgba(0, 0, 0, 0.1);
 }
@@ -22,22 +22,22 @@ window#osd image:disabled {
 }
 
 window#osd progressbar {
-  min-height: 6px;
-  border-radius: 0;
+  min-height: 8px;
+  border-radius: 999px;
   background: transparent;
   border: none;
 }
 
 window#osd trough {
   min-height: inherit;
-  border-radius: 0;
+  border-radius: 999px;
   border: none;
   background: rgba(196, 167, 231, 0.2);
 }
 
 window#osd progress {
   min-height: inherit;
-  border-radius: 0;
+  border-radius: 999px;
   border: none;
   background: #C4A7E7;
 }

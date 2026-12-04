@@ -22,7 +22,7 @@ icons=1
 max-icon-size=40
 icon-border-radius=10
 
-default-timeout=30000
+default-timeout=3000
 
 max-visible=4
 group-by=none
@@ -42,7 +42,7 @@ default-timeout=3000
 [urgency=critical]
 border-color=#ff5577
 text-color=#ff5577
-default-timeout=0
+default-timeout=3000
 on-notify=exec notify-sound dialog-warning
 
 [app-name=Spotify]
@@ -51,27 +51,27 @@ border-color=#C3A5E6
 # Rebuild: the script plays its own sounds
 [app-name=rebuild]
 border-color=#57e389
-default-timeout=8000
+default-timeout=3000
 on-notify=none
 
 # Must come after the section above so failures stay red
 [app-name=rebuild urgency=critical]
 border-color=#ff5577
 text-color=#ff5577
-default-timeout=0
+default-timeout=3000
 on-notify=none
 
 # Battery: the script plays its own sounds
 [app-name=battery]
 border-color=#C4A7E7
-default-timeout=6000
+default-timeout=3000
 on-notify=none
 
 # Must come after the section above so critical battery alerts stay red
 [app-name=battery urgency=critical]
 border-color=#ff5577
 text-color=#ff5577
-default-timeout=0
+default-timeout=3000
 on-notify=none
 
 [mode=do-not-disturb]
@@ -81,11 +81,11 @@ on-notify=none
 # USB plug/unplug: the script plays its own sounds
 [app-name=usb]
 border-color=#C4A7E7
-default-timeout=5000
+default-timeout=3000
 on-notify=none
 
 # Mount/unmount
 [app-name=mount]
 border-color=#57e389
-default-timeout=5000
+default-timeout=3000
 on-notify=none
