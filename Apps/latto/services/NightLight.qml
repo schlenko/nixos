@@ -8,7 +8,7 @@ Singleton {
     id: root
 
     readonly property int minTemp: 1000
-    readonly property int maxTemp: 6500
+    readonly property int maxTemp: 6000
 
     property int temperature: Settings.nightLightTemperature
     property bool active: false

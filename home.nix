@@ -8,6 +8,7 @@ let
   looking-glass-client = pkgs.callPackage (appsPath + "/Packages/looking-glass-client.nix") { };
   rofi-wall = pkgs.callPackage (appsPath + "/Packages/rofi-wall.nix") { };
   tui-globe = pkgs.callPackage(appsPath + "/Packages/tui-globe/tui-globe.nix") { }; 
+  waycat-font = pkgs.callPackage (appsPath + "/Packages/waycat-font.nix") { };
   mako-tools = pkgs.callPackage (appsPath + "/mako/tools.nix") { };
     inherit (mako-tools) notify-sound battery-notify usb-notify bluetooth-notify wifi-notify nixos-rebuild-notify;
 
@@ -71,6 +72,7 @@ in
 
     pkgs.google-fonts
     pkgs.nerd-fonts.symbols-only
+      waycat-font
   ];
 
 
@@ -167,7 +169,6 @@ fonts.fontconfig = {
   home.file.".config/waybar".source = link "waybar";
   home.file.".config/gtk-3.0".source = link "gtk-3.0";
   home.file.".local/share/wallpaper".source = link "wallpaper";
-  home.file.".local/share/fonts".source = link "font";
   home.file.".config/mako".source = link "mako";
   home.file.".config/looking-glass".source = link "looking-glass";
   home.file.".config/fastfetch".source = link "fastfetch";
