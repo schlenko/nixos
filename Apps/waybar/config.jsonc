@@ -145,8 +145,7 @@
     "device": "intel_backlight",
     "scroll-step": 1,
     "format": "{icon} {percent}%",
-    "format-icons": ["󰃞", "󰃟", "󰃠"],
-    "on-click": "~/.config/waybar/scripts/brightness-slider.sh"
+    "format-icons": ["󰃞", "󰃟", "󰃠"]
   },
 
   "battery": {
