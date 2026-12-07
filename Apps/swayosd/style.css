@@ -1,18 +1,18 @@
 window#osd {
-  padding: 2px 6px;
-  border-radius: 50px;
-  border: 1px solid #3f3f42;
-  background: rgba(0, 0, 0, 0.1);
+  padding: 2px 0px;
+  background: rgba(0, 0, 0, 0.01);
 }
 
 window#osd #container {
   margin: 1px;
   padding: 0;
+  transform: scale(0.8);
 }
 
 window#osd image {
   color: #C4A7E7;
-  -gtk-icon-size: 4px;
+  -gtk-icon-size: 16px;
+  -gtk-icon-transform: scale(0.7);
   min-width: 0;
   min-height: 0;
   padding: 0;
@@ -24,7 +24,7 @@ window#osd label {
   color: #C4A7E7;
   font-family: "Chivo";
   font-weight: 800;
-  font-size: 18px;
+  font-size: 20px;
   padding: 0;
   margin: 0;
 }
@@ -32,13 +32,13 @@ window#osd label {
 /* Disabled elements */
 window#osd progressbar:disabled,
 window#osd image:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
 }
 
 /* Progress bar */
 window#osd progressbar {
   min-width: 40px;
-  min-height: 2px;
+  min-height: 6px;
   padding: 0;
   margin: 0;
   border: none;
@@ -47,7 +47,7 @@ window#osd progressbar {
 
 /* Background track */
 window#osd trough {
-  min-height: 2px;
+  min-height: 6px;
   padding: 0;
   margin: 0;
   border: none;
@@ -57,7 +57,7 @@ window#osd trough {
 
 /* Filled bar */
 window#osd progress {
-  min-height: 2px;
+  min-height: 6px;
   padding: 0;
   margin: 0;
   border: none;

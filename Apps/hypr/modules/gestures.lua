@@ -30,7 +30,7 @@ section("gestures", function()
     -- 4 fingers: throttled volume control
     local sensitivity = 5
     local volume_movement = 0
-    local volume_update_interval = 10
+    local volume_update_interval = 20
     local last_volume_update = 0
 
     local function apply_volume()
@@ -78,7 +78,7 @@ section("gestures", function()
     -- 4 fingers: throttled brightness control
     local brightness_sensitivity = 5
     local brightness_movement = 0
-    local brightness_update_interval = 10
+    local brightness_update_interval = 20
     local last_brightness_update = 0
 
     local function apply_brightness()
@@ -171,17 +171,17 @@ section("gestures", function()
         },
     })
 
-    -- SUPER + 3 fingers horizontal: color temperature
+        -- SUPER + 4 fingers horizontal: color temperature
     local temp_min = 1500
     local temp_max = 6000
     local temp_rate = 10
     local temp_step = 50
+    local temp_update_interval = 20   -- ms between hyprsunset + OSD updates
     local temp = temp_max
     local temp_sent = temp_max
+    local last_temp_update = 0
 
-    local function set_temp(t)
-        temp = math.max(temp_min, math.min(t, temp_max))
-
+    local function apply_temp()
         local snapped = math.floor(temp / temp_step + 0.5) * temp_step
 
         if snapped == temp_sent then return end
@@ -201,13 +201,22 @@ section("gestures", function()
         mods = "SUPER",
 
         action = {
-            start = function(e) end,
-
-            update = function(e)
-                set_temp(temp + e.delta.x * temp_rate)
+            start = function(e)
+                last_temp_update = e.time_ms
             end,
 
-            finish = function(e) end,
+            update = function(e)
+                temp = math.max(temp_min, math.min(temp + e.delta.x * temp_rate, temp_max))
+
+                if e.time_ms - last_temp_update >= temp_update_interval then
+                    apply_temp()
+                    last_temp_update = e.time_ms
+                end
+            end,
+
+            finish = function(e)
+                apply_temp()
+            end,
         },
     })
 
