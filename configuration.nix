@@ -213,6 +213,7 @@
     gparted
     libreoffice
     trivy
+    claude-code
 
     bettercap
     ghidra-bin
