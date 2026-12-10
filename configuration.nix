@@ -34,6 +34,7 @@
       pipes = "pipes.sh -f 100 -r 0 -B -c 1 -c 2 -c 3 -c 4 -c 5 -c 6 -c 7";
       fetch = "reset; fastfetch -c ~/.config/fastfetch/nixos-01.jsonc; read -sk 1";
       cavabar = "kitten panel --edge=bottom --layer=top --override-exclusive-zone --exclusive-zone=0 --focus-policy=not-allowed --lines=10 -o background_opacity=0 -o background=#000000 -o window_padding_width=0 cava";
+      tetris = "cargo run --manifest-path /etc/nixos/Apps/tetro-tui/Cargo.toml";
     };
 
     interactiveShellInit = ''
