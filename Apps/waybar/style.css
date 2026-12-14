@@ -153,6 +153,15 @@ box#camera{
 }
 
 /* ---- right side ---- */
+/* resting tint while on AC; the plug/unplug flash animation still wins over it,
+   and .full / .discharging fall through to no background */
+#battery.charging,
+#battery.plugged {
+    background: rgba(154, 96, 150, 0.45);
+    padding: 1px 8px;
+    transition: background-color 400ms ease;
+}
+
 #battery.warning {
     background: rgba(244, 246, 119, 0.293);
     padding: 1px 8px;
@@ -349,6 +358,15 @@ box#camera{
 }
 
 /* ---- right side ---- */
+/* resting tint while on AC; the plug/unplug flash animation still wins over it,
+   and .full / .discharging fall through to no background */
+#battery.charging,
+#battery.plugged {
+    background: rgba(154, 96, 150, 0.45);
+    padding: 1px 8px;
+    transition: background-color 400ms ease;
+}
+
 #battery.warning {
     background: rgba(244, 246, 119, 0.293);
     padding: 1px 8px;
