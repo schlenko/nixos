@@ -61,7 +61,7 @@
     "orientation": "horizontal",
     "modules": [
         "custom/updates",
-        "clock"
+        "custom/clock"
     ]
 },
 
@@ -161,8 +161,11 @@
   },
 
 
-    "clock": {
-    "format": "{:%m-%d-%Y    %H:%M}",
+    "custom/clock": {
+    "exec": "bash ~/.config/waybar/scripts/clock.sh",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
     "on-click": "bash ~/.config/waybar/scripts/latto-toggle.sh"
   },
 

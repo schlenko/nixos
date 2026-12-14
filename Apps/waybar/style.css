@@ -128,7 +128,7 @@ box#camera{
     margin: 3px 4px;
     border-radius: 10px;
 }
-#clock {
+#custom-clock {
     margin: 0 8px;
     padding: 0;
 }
@@ -333,7 +333,7 @@ box#camera{
     margin: 3px 4px;
     border-radius: 10px;
 }
-#clock {
+#custom-clock {
     margin: 0 8px;
     padding: 0;
 }
