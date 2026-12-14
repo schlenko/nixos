@@ -77,25 +77,24 @@ impl GameKeybinds {
     }
 
     pub fn default_tetro() -> GameKeybinds {
-        let keys = [
-            (KeyCode::Left, Button::MoveLeft),
-            (KeyCode::Right, Button::MoveRight),
-            (KeyCode::Char('a'), Button::RotateLeft),
-            (KeyCode::Char('d'), Button::RotateRight),
-            //(KeyCode::Char('s'), Button::Rotate180),
-            (KeyCode::Down, Button::DropSoft),
-            (KeyCode::Up, Button::DropHard),
-            //(KeyCode::Char('w'), Button::TeleDown),
-            //(KeyCode::Char('q'), Button::TeleLeft),
-            //(KeyCode::Char('e'), Button::TeleRight),
-            (KeyCode::Char(' '), Button::HoldPiece),
-        ]
-        .map(|(k, b)| ((k, KeyModifiers::NONE), b));
+    let keys = [
+        (KeyCode::Left, Button::MoveLeft),
+        (KeyCode::Right, Button::MoveRight),
+        (KeyCode::Up, Button::RotateLeft),     // Turn left: up arrow.
+        (KeyCode::Char('d'), Button::RotateRight),
+        //(KeyCode::Char('w'), Button::TeleDown),
+        //(KeyCode::Char('q'), Button::TeleLeft),
+        //(KeyCode::Char('e'), Button::TeleRight),
+        (KeyCode::Char('s'), Button::DropSoft), // Soft drop: S.
+        (KeyCode::Down, Button::DropHard),      // Hard drop: down arrow.
+        (KeyCode::Char(' '), Button::HoldPiece),
+    ]
+    .map(|(k, b)| ((k, KeyModifiers::NONE), b));
 
-        GameKeybinds {
-            keymap: keys.into(),
-        }
+    GameKeybinds {
+        keymap: keys.into(),
     }
+}
 
     pub fn extra_control() -> GameKeybinds {
         let keys = [
