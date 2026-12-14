@@ -84,6 +84,12 @@ border-color=#C4A7E7
 default-timeout=3000
 on-notify=none
 
+# Bluetooth connect/disconnect: the script plays its own sounds
+[app-name=bluetooth]
+border-color=#5b9bd5
+default-timeout=3000
+on-notify=none
+
 # Mount/unmount
 [app-name=mount]
 border-color=#57e389
