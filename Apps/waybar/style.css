@@ -456,10 +456,6 @@ box#camera{
     opacity: 0.5;
 }
 
-#custom-vpn.connected {
-    color: #57e389;
-}
-
 @keyframes battery-unplug {
     0%   { color: #C4A7E7; background: transparent; }
     20%  { color: #000000; background: #ff5577; }
@@ -507,5 +503,5 @@ box#camera{
 }
 
 #custom-vpn.connected {
-    color: #57e389;
+    color: #4894ff;
 }
