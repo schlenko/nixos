@@ -132,7 +132,7 @@
     "scroll-step": 1,
     "format": "{icon} {volume}%",
     "format-muted": "󰝟 muted",
-    "on-click": "~/.config/waybar/scripts/volume-slider.sh",
+    "on-click": "swayosd-client --output-volume mute-toggle",
     "on-click-right": "pavucontrol",
     "format-icons": {
       "default": ["󰕿", "󰖀", "󰕾"],
