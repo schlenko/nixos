@@ -1,3 +1,4 @@
+
 local section = require("modules.util").section
 local vars = require("modules.vars")
 
@@ -50,24 +51,24 @@ section("binds.apps", function()
 
     hl.bind(mainMod .. "+ W", hl.dsp.exec_cmd([[dir="$HOME/Pictures/Wallpapers/Best"; state="$HOME/.cache/wallpaper-shuffle"; mkdir -p "$state"; find "$dir" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' \) | sort > "$state/all"; if [ ! -s "$state/bag" ] || ! cmp -s "$state/all" "$state/previous"; then shuf "$state/all" > "$state/bag"; cp "$state/all" "$state/previous"; fi; choice="$(head -n 1 "$state/bag")"; tail -n +2 "$state/bag" > "$state/tmp"; mv "$state/tmp" "$state/bag"; last="$(cat "$state/last" 2>/dev/null)"; if [ "$choice" = "$last" ] && [ -s "$state/bag" ]; then next="$(head -n 1 "$state/bag")"; sed -i '1d' "$state/bag"; printf '%s\n' "$choice" >> "$state/bag"; choice="$next"; fi; if [ -n "$choice" ]; then printf '%s\n' "$choice" > "$state/last"; awww img "$choice" --transition-type wipe --transition-angle 135 --transition-duration 0.8 --transition-fps 60; fi]]), { description = "Random wallpaper" })
 
--- Media playback: SUPER + ctrl + Arrow keys
-    hl.bind(mainMod .. " + CTRL + DOWN",
+    -- Media playback: SUPER + Arrow keys
+    hl.bind(mainMod .. " + DOWN",
         hl.dsp.exec_cmd("playerctl play-pause"),
         { description = "Play / Pause media" })
 
-    hl.bind(mainMod .. " + CTRL + UP",
+    hl.bind(mainMod .. " + UP",
         hl.dsp.exec_cmd("playerctl position 5+"),
         { description = "Seek forward 5 seconds" })
 
-    hl.bind(mainMod .. " + CTRL + SHIFT + UP",
+    hl.bind(mainMod .. " + SHIFT + UP",
         hl.dsp.exec_cmd("playerctl position 5-"),
         { description = "Seek backward 5 seconds" })
 
-    hl.bind(mainMod .. " + CTRL + RIGHT",
+    hl.bind(mainMod .. " + RIGHT",
         hl.dsp.exec_cmd("playerctl next"),
         { description = "Next track" })
 
-    hl.bind(mainMod .. " + CTRL + LEFT",
+    hl.bind(mainMod .. " + LEFT",
         hl.dsp.exec_cmd("playerctl previous"),
         { description = "Previous track" })
 end)
@@ -102,19 +103,20 @@ section("binds.window", function()
         hl.dsp.window.fullscreen(),
         { description = "Toggle fullscreen" })
 
-    hl.bind(mainMod .. " + LEFT",
+    -- Window focus: SUPER + CTRL + Arrow keys
+    hl.bind(mainMod .. " + CTRL + LEFT",
         hl.dsp.focus({ direction = "left" }),
         { description = "Focus left" })
 
-    hl.bind(mainMod .. " + RIGHT",
+    hl.bind(mainMod .. " + CTRL + RIGHT",
         hl.dsp.focus({ direction = "right" }),
         { description = "Focus right" })
 
-    hl.bind(mainMod .. " + UP",
+    hl.bind(mainMod .. " + CTRL + UP",
         hl.dsp.focus({ direction = "up" }),
         { description = "Focus up" })
 
-    hl.bind(mainMod .. " + DOWN",
+    hl.bind(mainMod .. " + CTRL + DOWN",
         hl.dsp.focus({ direction = "down" }),
         { description = "Focus down" })
 end)
