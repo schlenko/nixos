@@ -1,17 +1,14 @@
 local util = require("modules.util")
-local vars = require("modules.vars")
 
 local GAP = 0.3 -- seconds between each app, change this
-local T = vars.terminal
 local HOME = os.getenv("HOME")
 local FLAG = (os.getenv("XDG_RUNTIME_DIR") or "/tmp") .. "/hypr-layout-done"
 local WALLPAPER_DIR = HOME .. "/Pictures/Wallpapers/Best"
 -- started one by one, in this order, after you unlock
 local apps = {
-    T,
-    T .. " -- cmatrix -b -C magenta",
-    T .. " -- bash " .. HOME .. "/.config/hypr/scripts/fetch-autostart.sh",
     "waybar",
+    -- kitty + codium stacked on the left, missioncenter full height on the right
+    "bash " .. HOME .. "/.config/hypr/scripts/autostart-layout.sh",
 }
 
 
