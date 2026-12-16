@@ -238,6 +238,143 @@ box#date {
     margin: 0 20px 0px 16px;
 }
 
+/* ---- live level meters (output / microphone) ---- */
+/* the module carries no text: it is an empty box whose background is filled
+   bottom-to-top by the .lN class the script emits, so it is one solid bar */
+/* min-height stays 0 and there is no padding, so the meters never contribute to
+   the height of the bar: they just stretch into the row the island already has.
+   The vertical margins only inset the bar, they add no requested height. */
+#custom-sinklevel,
+#custom-miclevel {
+    font-size: 1px;            /* shrink the invisible " " text so it requests ~no height */
+    min-width: 3px;
+    min-height: 0;
+    padding: 0;
+    margin: 5px 0 5px 5px;     /* top / right / bottom / left: top & bottom cut the bar */
+    border: none;
+    border-radius: 2px;
+
+    background-color: rgba(255, 255, 255, 0.08);
+    background-clip: content-box;
+    background-repeat: no-repeat;
+}
+/* sit the meter right next to its icon.  This is done by trimming the trailing
+   space of the module in front of it, not with a negative margin on the meter:
+   GTK grows the widget allocation for negative margins, which makes the bar fat. */
+#wireplumber {
+    padding-right: 1px;
+    margin-right: 0;
+}
+
+#pulseaudio.microphone {
+    margin-right: 1px;
+}
+
+#custom-sinklevel.l0,
+#custom-miclevel.l0 {
+    background-image: none;
+}
+
+#custom-sinklevel.l1,
+#custom-miclevel.l1 {
+    background-image: linear-gradient(to top, #ffffff 5%, transparent 5%);
+}
+
+#custom-sinklevel.l2,
+#custom-miclevel.l2 {
+    background-image: linear-gradient(to top, #ffffff 10%, transparent 10%);
+}
+
+#custom-sinklevel.l3,
+#custom-miclevel.l3 {
+    background-image: linear-gradient(to top, #ffffff 15%, transparent 15%);
+}
+
+#custom-sinklevel.l4,
+#custom-miclevel.l4 {
+    background-image: linear-gradient(to top, #ffffff 20%, transparent 20%);
+}
+
+#custom-sinklevel.l5,
+#custom-miclevel.l5 {
+    background-image: linear-gradient(to top, #ffffff 25%, transparent 25%);
+}
+
+#custom-sinklevel.l6,
+#custom-miclevel.l6 {
+    background-image: linear-gradient(to top, #ffffff 30%, transparent 30%);
+}
+
+#custom-sinklevel.l7,
+#custom-miclevel.l7 {
+    background-image: linear-gradient(to top, #ffffff 35%, transparent 35%);
+}
+
+#custom-sinklevel.l8,
+#custom-miclevel.l8 {
+    background-image: linear-gradient(to top, #ffffff 40%, transparent 40%);
+}
+
+#custom-sinklevel.l9,
+#custom-miclevel.l9 {
+    background-image: linear-gradient(to top, #ffffff 45%, transparent 45%);
+}
+
+#custom-sinklevel.l10,
+#custom-miclevel.l10 {
+    background-image: linear-gradient(to top, #ffffff 50%, transparent 50%);
+}
+
+#custom-sinklevel.l11,
+#custom-miclevel.l11 {
+    background-image: linear-gradient(to top, #ffffff 55%, transparent 55%);
+}
+
+#custom-sinklevel.l12,
+#custom-miclevel.l12 {
+    background-image: linear-gradient(to top, #ffffff 60%, transparent 60%);
+}
+
+#custom-sinklevel.l13,
+#custom-miclevel.l13 {
+    background-image: linear-gradient(to top, #ffffff 65%, transparent 65%);
+}
+
+#custom-sinklevel.l14,
+#custom-miclevel.l14 {
+    background-image: linear-gradient(to top, #ffffff 70%, transparent 70%);
+}
+
+#custom-sinklevel.l15,
+#custom-miclevel.l15 {
+    background-image: linear-gradient(to top, #ffffff 75%, transparent 75%);
+}
+
+#custom-sinklevel.l16,
+#custom-miclevel.l16 {
+    background-image: linear-gradient(to top, #ffffff 80%, transparent 80%);
+}
+
+#custom-sinklevel.l17,
+#custom-miclevel.l17 {
+    background-image: linear-gradient(to top, #ffffff 85%, transparent 85%);
+}
+
+#custom-sinklevel.l18,
+#custom-miclevel.l18 {
+    background-image: linear-gradient(to top, #ffffff 90%, transparent 90%);
+}
+
+#custom-sinklevel.l19,
+#custom-miclevel.l19 {
+    background-image: linear-gradient(to top, #ffffff 95%, transparent 95%);
+}
+
+#custom-sinklevel.l20,
+#custom-miclevel.l20 {
+    background-image: linear-gradient(to top, #ffffff 100%, transparent 100%);
+}
+
 /* ---- vpn ---- */
 #custom-vpn {
     margin: 0 16px 0 16px;

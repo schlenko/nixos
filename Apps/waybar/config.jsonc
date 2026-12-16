@@ -44,6 +44,7 @@
     "modules": [
         "custom/camera",
         "pulseaudio#microphone",
+        "custom/miclevel",
         "custom/vpn"
     ]
 },
@@ -52,6 +53,7 @@
     "orientation": "horizontal",
     "modules": [
       "wireplumber",
+      "custom/sinklevel",
       "backlight",
         "battery"
     ]
@@ -207,6 +209,22 @@
   "exec": "bash ~/.config/waybar/scripts/vpn.sh",
   "return-type": "json",
   "format": "{}"
-}
+},
+
+  "custom/sinklevel": {
+    "exec": "python3 ~/.config/waybar/scripts/levelbar.py sink",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "restart-interval": 2
+  },
+
+  "custom/miclevel": {
+    "exec": "python3 ~/.config/waybar/scripts/levelbar.py source",
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "restart-interval": 2
+  }
 
 }
