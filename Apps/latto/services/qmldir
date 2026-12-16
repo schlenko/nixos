@@ -16,6 +16,7 @@ singleton Media 1.0 Media.qml
 singleton Network 1.0 Network.qml
 singleton NightLight 1.0 NightLight.qml
 singleton Notifications 1.0 Notifications.qml
+singleton Placement 1.0 Placement.qml
 singleton Privacy 1.0 Privacy.qml
 singleton Processes 1.0 Processes.qml
 singleton Settings 1.0 Settings.qml

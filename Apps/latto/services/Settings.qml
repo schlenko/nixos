@@ -20,6 +20,10 @@ FileView {
         property string fontFamily: ""
         property string accentColor: "#0a84ff"
         property bool hoverToExpand: true
+        // Which screen the island opens on, by output name ("eDP-1",
+        // "HDMI-A-1", ...). Empty picks the screen at the layout origin.
+        // It can always be dragged onto another screen afterwards.
+        property string mainScreen: ""
         // Hide the island over fullscreen windows; notifications still show.
         property bool hideInFullscreen: true
         // The song shows for nowPlayingDuration ms when playback starts or the
@@ -91,6 +95,7 @@ FileView {
     readonly property alias fontFamily: adapter.fontFamily
     readonly property alias accentColor: adapter.accentColor
     readonly property alias hoverToExpand: adapter.hoverToExpand
+    readonly property alias mainScreen: adapter.mainScreen
     readonly property alias hideInFullscreen: adapter.hideInFullscreen
     readonly property alias mediaAlwaysShown: adapter.mediaAlwaysShown
     readonly property alias nowPlayingDuration: adapter.nowPlayingDuration

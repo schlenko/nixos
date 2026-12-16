@@ -13,9 +13,11 @@ https://github.com/user-attachments/assets/74d95953-1032-440e-93c5-30213e43e6aa
 
 </div>
 
-One island sits at the top centre of each monitor and expands on hover into
+One island sits at the top right of the screen and expands on hover into
 tabs for media, notifications, stats, timers, clipboard, calendar and an
-overview.
+overview. There is a single island however many monitors are attached: it
+opens on the main screen, and a right-drag carries it anywhere on the
+desktop, including onto another monitor.
 
 ### Standalone or embedded in a bar
 
@@ -144,7 +146,10 @@ Hover the island to open it; move the pointer away to close it.
     there is none.
   - The cross dismisses it.
   - Critical notifications are tinted red and stay until handled.
-- **Fullscreen:** when a window is fullscreen on a monitor, that monitor's
+- **Moving it:** right-drag the island to carry it anywhere on the desktop.
+  It crosses monitors in one movement, and lands on whichever screen the
+  pointer was over when you let go.
+- **Fullscreen:** when a window is fullscreen on the island's monitor, the
   island shrinks into a dot and disappears, and clicks pass through to the
   app. A notification brings it back: a dot pops in, stretches into a pill
   and grows into the banner, then shrinks back into a dot and vanishes when
@@ -199,6 +204,9 @@ default. Changes apply live, without a restart.
 - `tabs`: which expanded tabs to show, and in what order.
 - `hideInFullscreen`: hide the island over fullscreen windows (default
   `true`).
+- `mainScreen`: the output the island opens on, by name (`"eDP-1"`,
+  `"HDMI-A-1"`, ...). Empty (the default) picks the screen at the layout
+  origin. It can be dragged onto another screen either way.
 - `notificationsEnabled`: set to `false` to keep using another notification
   daemon.
 - `weatherLatitude`, `weatherLongitude`: set both to enable weather.
@@ -245,10 +253,12 @@ hooks remain compatible. See [setup and the event protocol](integrations/agents/
 - `install.sh`: installer and uninstaller.
 - `bin/latto`: the `latto` command.
 - `integrations/claude-code/`: the Claude Code hook.
-- `shell.qml`: starts the background services and creates one island per
-  screen.
+- `shell.qml`: starts the background services and creates the island's
+  surface on every screen.
 - `IslandWindow.qml`: the pill, its states and animations, and which view is
   shown.
+- `services/Placement.qml`: where the one island sits, in desktop
+  coordinates, and which screen is currently showing it.
 - `theme/Theme.qml`: font, palette, sizes, and the bezier curves and durations
   used by every animation.
 - `components/`: the collapsed view, the expanded view with its tab bar, the

@@ -2,6 +2,7 @@
   "fontFamily": "",
   "accentColor": "#0a84ff",
   "hoverToExpand": true,
+  "mainScreen": "",
   "hideInFullscreen": true,
   "mediaAlwaysShown": false,
   "nowPlayingDuration": 4000,

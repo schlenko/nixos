@@ -7,8 +7,10 @@ import "services"
 import "components"
 import "theme"
 
-// One island per monitor, anchored top-centre. The window spans the full width
-// so the pill can grow, while the input mask limits the pointer to the pill.
+// A full-screen transparent surface per monitor, holding at most one island.
+// Only the screen Placement hands the island to draws the pill (and, mid-drag,
+// its neighbours draw their half of it), so there is one island however many
+// monitors are attached. The input mask limits the pointer to the pill.
 PanelWindow {
     id: window
 
@@ -21,16 +23,22 @@ PanelWindow {
     property color barColor: "#08080a"
     readonly property bool integrated: barComponent !== null
     readonly property real centerWidth: pill.width
-        // Drag offset of the pill from its default spot.
-    property real dragX: 0
-    property real dragY: 0
-        // Horizontal travel: dragX = 20 puts the pill flush with the right edge,
-    // dragX = 20 - (window.width - pill.width) puts it flush with the left edge.
-    readonly property real maxDragX: 20
-    readonly property real minDragX: 20 - (width - pill.width)
-    // Extra transparent room below the bar so the pill can be dragged down.
-        // How far down the pill can travel: window height minus the pill and its top offset.
-    readonly property real maxDragY: Math.max(0, height - hostTopMargin - pill.height)
+
+    // This window's output in layout coordinates. The island is positioned
+    // globally, so the pill's place here is the global place minus this.
+    readonly property int screenX: modelData ? modelData.x : 0
+    readonly property int screenY: modelData ? modelData.y : 0
+    readonly property int screenWidth: modelData ? modelData.width : 0
+    readonly property int screenHeight: modelData ? modelData.height : 0
+    // A screen draws the island whenever the island is over it, so a pill
+    // sitting on a bezel is drawn by both screens and crosses in one piece
+    // rather than jumping. The owner is the screen it was last handed to; it
+    // speaks for the island where one screen has to answer for all of them.
+    readonly property bool owner: !!modelData && Placement.ownerName === modelData.name
+    readonly property bool showPill: Placement.placed
+        && pill.x + pill.width > 0 && pill.x < screenWidth
+        && pill.y + pill.height > 0 && pill.y < screenHeight
+
     readonly property int hostTopMargin: integrated ? 0 : 38
     readonly property int hostCompactHeight: integrated ? 32 : Theme.compactHeight
     readonly property int hostNotificationWidth: integrated ? 320 : Theme.notificationWidth
@@ -41,8 +49,6 @@ PanelWindow {
         right: true
         bottom: true
     }
-    // Room for the expanded pill plus its shadow.
-    implicitHeight: hostTopMargin + Theme.expandedHeight + 48 + dragRoom
     exclusiveZone: integrated && !fullscreen ? hostCompactHeight : 0
     // The keyboard only while a field is being typed into (a Wi-Fi password);
     // Hyprland won't hand an "on demand" overlay the keyboard, so it is taken
@@ -50,16 +56,20 @@ PanelWindow {
     // True when opened by your toggle script (LATTO_OPEN=1)
     readonly property bool keyboardOpen: Quickshell.env("LATTO_OPEN") === "1"
     
-    WlrLayershell.keyboardFocus: IslandState.heldOpen
-    ? WlrKeyboardFocus.Exclusive
-    : (keyboardOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None)
+    // Only the screen holding the island ever wants the keyboard.
+    WlrLayershell.keyboardFocus: !owner
+    ? WlrKeyboardFocus.None
+    : (IslandState.heldOpen
+        ? WlrKeyboardFocus.Exclusive
+        : (keyboardOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None))
 
     color: "transparent"
     WlrLayershell.namespace: "latto-island"
     WlrLayershell.layer: WlrLayer.Overlay
     // While hidden the island takes no input, so clicks reach the fullscreen app.
+    // A screen that isn't showing the island takes none either.
     mask: Region {
-        item: window.mode === "hidden" ? null : pill
+        item: window.mode === "hidden" || !window.showPill ? null : pill
         Region { item: barLoader.visible ? barLoader : null }
         Region { item: leftShoulder.visible ? leftShoulder : null }
         Region { item: rightShoulder.visible ? rightShoulder : null }
@@ -86,8 +96,26 @@ PanelWindow {
     // A fullscreen window on this monitor hides the island; only notifications
     // bring it back, growing out of a dot and shrinking back into one.
     readonly property var hyprMonitor: Hyprland.monitorFor(modelData)
-    readonly property bool fullscreen: Settings.hideInFullscreen === true
+    readonly property bool monitorFullscreen: Settings.hideInFullscreen === true
         && !!(hyprMonitor && hyprMonitor.activeWorkspace && hyprMonitor.activeWorkspace.hasFullscreen)
+    // Every screen follows the owning one, so the copies drawn mid-drag have
+    // the same shape as the island they are continuing.
+    readonly property bool fullscreen: Placement.ownerFullscreen
+
+    Binding {
+        target: Placement
+        property: "ownerFullscreen"
+        value: window.monitorFullscreen
+        when: window.owner
+    }
+
+    // The home spot sits below a hosted bar, or below the standalone margin.
+    Binding {
+        target: Placement
+        property: "topMargin"
+        value: window.hostTopMargin
+        when: window.owner
+    }
 
     readonly property bool expanded: true
     readonly property string mode: {
@@ -209,10 +237,12 @@ PanelWindow {
     Rectangle {
         id: pill
 
-        anchors.top: parent.top
-        anchors.topMargin: window.hostTopMargin + window.dragY
-        anchors.right: parent.right
-        anchors.rightMargin: 20 - window.dragX
+        // Placed from the island's global position, so the pill lands on the
+        // same spot of the desktop whichever screen is drawing it. The right
+        // edge is the fixed one: the pill still grows leftwards.
+        x: Placement.posR - window.screenX - width
+        y: Placement.posY - window.screenY
+        visible: window.showPill
         transformOrigin: Item.Top
 
         width: window.integrated ? 156 : Theme.idleWidth
@@ -482,26 +512,42 @@ PanelWindow {
             }
         }
 
+        // Right-drag moves the island anywhere on the desktop. The pointer
+        // stays grabbed by this surface for the whole drag, so it keeps
+        // reporting positions past the edge of this screen and the island can
+        // be carried onto another monitor in one movement.
         DragHandler {
             id: moveHandler
             acceptedButtons: Qt.RightButton
             target: null
-            property real startX
+            // Where the island was when the press landed, in layout coordinates.
+            property real startR
             property real startY
+            // The pointer's last layout position, kept for the release.
+            property real pointerX
+            property real pointerY
 
             onActiveChanged: {
                 if (active) {
-                    startX = window.dragX;
-                    startY = window.dragY;
+                    startR = Placement.posR;
+                    startY = Placement.posY;
+                    pointerX = window.screenX + centroid.scenePosition.x;
+                    pointerY = window.screenY + centroid.scenePosition.y;
+                } else {
+                    // Let go: the island belongs to the screen the pointer
+                    // ended on, the way a compositor hands over a window. Its
+                    // position doesn't change, so nothing moves on screen.
+                    Placement.claim(Placement.screenAt(pointerX, pointerY));
                 }
             }
             // Scene coordinates stay put while the pill moves, so no feedback loop.
             onCentroidChanged: {
                 if (!active) return;
+                pointerX = window.screenX + centroid.scenePosition.x;
+                pointerY = window.screenY + centroid.scenePosition.y;
                 const dx = centroid.scenePosition.x - centroid.scenePressPosition.x;
                 const dy = centroid.scenePosition.y - centroid.scenePressPosition.y;
-                                window.dragX = Math.max(window.minDragX, Math.min(window.maxDragX, startX + dx));
-                window.dragY = Math.max(0, Math.min(window.maxDragY, startY + dy));
+                Placement.moveTo(startR + dx, startY + dy, pill.width, pill.height);
             }
         }
 
