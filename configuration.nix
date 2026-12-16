@@ -225,6 +225,7 @@
     strace
     ltrace
     python3
+    tcpdump
    ];
 
   environment.localBinInPath = true;
