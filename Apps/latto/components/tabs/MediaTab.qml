@@ -510,7 +510,7 @@ Item {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 width: 44
-                text: Timers.formatTime(Media.position * 1000, false)
+                text: Timers.formatTime(Media.position * 1000)
                 color: Theme.textSecondary
                 font.pixelSize: Theme.fontCaption + 1
             }
@@ -522,7 +522,7 @@ Item {
                 width: 44
                 horizontalAlignment: Text.AlignRight
                 text: Media.length > 0
-                    ? "-" + Timers.formatTime((Media.length - Media.position) * 1000, false)
+                    ? "-" + Timers.formatTime((Media.length - Media.position) * 1000)
                     : ""
                 color: Theme.textSecondary
                 font.pixelSize: Theme.fontCaption + 1

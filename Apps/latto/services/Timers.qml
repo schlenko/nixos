@@ -38,21 +38,21 @@ QtObject {
         : phase === "longBreak" ? "Long break"
         : ""
 
-    readonly property string countdownText: formatTime(Math.ceil(timerRemaining / 1000) * 1000, false)
-    readonly property string stopwatchText: formatTime(swElapsed, true)
+    readonly property string countdownText: formatTime(Math.ceil(timerRemaining / 1000) * 1000)
+    readonly property string stopwatchText: formatTime(swElapsed)
 
-    function formatTime(ms, tenths) {
-        const totalTenths = Math.floor(ms / 100);
-        const minutes = Math.floor(totalTenths / 600);
-        const seconds = Math.floor(totalTenths / 10) % 60;
-        const text = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
-        return tenths ? text + "." + (totalTenths % 10) : text;
+    function formatTime(ms) {
+        const totalSeconds = Math.floor(ms / 1000);
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
     }
 
     function setPreset(ms) {
         timerPreset = ms;
         timerRemaining = ms;
         timerRunning = false;
+        realign();
     }
 
     function startTimer() {
@@ -60,6 +60,7 @@ QtObject {
             return;
         timerEndsAt = Date.now() + timerRemaining;
         timerRunning = true;
+        realign();
     }
 
     function pauseTimer() {
@@ -67,6 +68,7 @@ QtObject {
             return;
         timerRemaining = Math.max(0, timerEndsAt - Date.now());
         timerRunning = false;
+        realign();
     }
 
     function resetTimer() {
@@ -76,6 +78,7 @@ QtObject {
         }
         timerRunning = false;
         timerRemaining = timerPreset;
+        realign();
     }
 
     function phaseMinutes(name) {
@@ -108,6 +111,7 @@ QtObject {
         timerRunning = false;
         timerPreset = 0;
         timerRemaining = 0;
+        realign();
         updateDnd();
     }
 
@@ -146,18 +150,23 @@ QtObject {
 
     function toggleStopwatch() {
         if (swRunning) {
-            swBase = swElapsed;
+            // From the clock, not from the last tick, so stopping keeps the
+            // part of the second that had not been shown yet.
+            swBase += Date.now() - swStartedAt;
+            swElapsed = swBase;
             swRunning = false;
         } else {
             swStartedAt = Date.now();
             swRunning = true;
         }
+        realign();
     }
 
     function resetStopwatch() {
         swRunning = false;
         swBase = 0;
         swElapsed = 0;
+        realign();
     }
 
     onFinished: playSound()
@@ -165,10 +174,50 @@ QtObject {
 
     property Process sound: Process {}
 
+    // How long until the second on screen is due to change. Both readouts
+    // count in whole seconds, so a fixed shorter interval ticks between
+    // digits: the number holds for two ticks and jumps on the third, which
+    // reads as an uneven count. Waiting out whatever the current second has
+    // left instead keeps every step a second wide, however far the timer
+    // itself drifts.
+    function msToNextTick() {
+        const now = Date.now();
+        let wait = 1000;
+        if (swRunning) {
+            const elapsed = swBase + (now - swStartedAt);
+            wait = Math.min(wait, 1000 - (elapsed % 1000));
+        }
+        if (timerRunning) {
+            const left = Math.max(0, timerEndsAt - now);
+            wait = Math.min(wait, left % 1000 === 0 ? 1000 : left % 1000);
+        }
+        // Aim just past the second rather than exactly at it. A QML timer is
+        // driven by the animation clock, which does not keep step with the
+        // wall clock the counts are measured against, and it tends to come in
+        // a few tens of milliseconds early; landing short of the boundary
+        // costs an extra tick to pick the new digit up.
+        return Math.max(10, wait) + 60;
+    }
+
+    // Line the next tick up with the next second, and run the tick only while
+    // there is something to count. Every place that starts or stops a clock
+    // calls this, so the timer and the interval never disagree about when the
+    // next tick is due.
+    function realign() {
+        // Stop first, so the new interval is counted from now rather than
+        // from part way into the one that was already running.
+        tick.stop();
+        tick.interval = msToNextTick();
+        if (timerRunning || swRunning)
+            tick.start();
+    }
+
     property Timer tick: Timer {
-        interval: 200
+        id: tick
+        // Started and stopped by realign(), which is also what picks the
+        // interval, so the two never disagree about when the next tick is due.
+        interval: 1000
         repeat: true
-        running: root.timerRunning || root.swRunning
         onTriggered: {
             const now = Date.now();
             if (root.timerRunning) {
@@ -186,6 +235,7 @@ QtObject {
             }
             if (root.swRunning)
                 root.swElapsed = root.swBase + (now - root.swStartedAt);
+            root.realign();
         }
     }
 }
