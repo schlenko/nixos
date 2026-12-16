@@ -21,6 +21,10 @@ section("binds.apps", function()
         hl.dsp.exec_cmd("codium"),
         { description = "Open VSCodium" })
 
+    hl.bind(mainMod .. " + SHIFT + C",
+        hl.dsp.exec_cmd("codium /etc/nixos"),
+        { description = "Open VSCodium in /etc/nixos" })
+
     hl.bind(mainMod .. " + L",
         hl.dsp.exec_cmd("hyprlock"),
         { description = "Lock screen" })
