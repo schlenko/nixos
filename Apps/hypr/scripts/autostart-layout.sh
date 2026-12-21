@@ -49,8 +49,8 @@ spawn() {
 # new windows land on the right/bottom instead of following the mouse
 hyprctl eval 'hl.config({dwindle={force_split=2}})' >/dev/null
 
-# 1. kitty -- fills the workspace
-KITTY=$(spawn kitty)
+# 1. kitty -- fills the workspace, greets with the boot summary
+KITTY=$(spawn kitty zsh -c "bash \"$HOME/.config/hypr/scripts/boot-summary.sh\";")
 
 # 2. missioncenter -- splits the root node and takes the right half
 MC=$(spawn missioncenter)
