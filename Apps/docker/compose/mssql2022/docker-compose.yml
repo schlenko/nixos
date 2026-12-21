@@ -1,0 +1,23 @@
+services:
+  mssql2022:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mssql-2022-fts:16.0.4245.2
+    container_name: mssql2022
+    restart: "no"
+
+    ports:
+      # 1433 is already used by the 2017 container
+      - "127.0.0.1:1434:1433"
+
+    volumes:
+      - /var/lib/docker/mssql2022:/var/opt/mssql
+      - /var/lib/docker/sql_import:/sql_import
+
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: "Developer"
+
+    env_file:
+      - /var/lib/docker/secrets/mssql2022.env

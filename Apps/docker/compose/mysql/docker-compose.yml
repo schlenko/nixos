@@ -1,0 +1,15 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mysql
+    restart: "no"
+
+    ports:
+      - "127.0.0.1:3306:3306"
+
+    volumes:
+      - /var/lib/docker/mysql:/var/lib/mysql
+      - /var/lib/docker/sql_import:/sql_import
+
+    env_file:
+      - /var/lib/docker/secrets/mysql.env

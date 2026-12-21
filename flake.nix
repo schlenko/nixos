@@ -39,7 +39,7 @@
 
         modules = [
           ./configuration.nix
-          ./Apps/docker/docker-container.nix
+          ./Apps/docker/docker.nix
           ./Apps/Packages/dotnet.nix 
           ./Apps/Packages/photocraft.nix 
           ./Hardware/boot-style.nix
