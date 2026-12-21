@@ -215,6 +215,7 @@
     libreoffice
     trivy
     claude-code
+    fontforge-gtk
 
     bettercap
     ghidra-bin
