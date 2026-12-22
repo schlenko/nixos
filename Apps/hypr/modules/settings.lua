@@ -68,14 +68,14 @@ section("config.decoration", function()
 
             blur = {
                 enabled = true,
-                size = 3,
-                passes = 3,
+                size = 6,
+                passes = 4,
                 new_optimizations = true,
                 xray = false,
                 ignore_opacity = true,
                 noise = 0.03,
-                contrast = 1.3,
-                brightness = 0.5,
+                contrast = 2,
+                brightness = 0.6,
                 vibrancy = 1.0,
                 vibrancy_darkness = 0.1,
                 popups = true,
@@ -296,7 +296,9 @@ section("config.hyprbars", function()
                 bar_precedence_over_border = true,
                 bar_part_of_window = true,
 
-                bar_color = "rgba(0000001a)",
+                -- Black at 50% over the blur, same as kitty's background_opacity 0.5
+                -- and close to waybar, which is pure blur with a 1% black tint.
+                bar_color = "rgba(00000080)",
                 bar_blur = true,
                 bar_buttons_alignment = "left",
 

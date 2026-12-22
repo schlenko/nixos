@@ -38,6 +38,11 @@ section("window rules", function()
         { match = { class = "^(mpv|vlc)$" }, no_blur = true },
 
         { match = { fullscreen = true }, idle_inhibit = "fullscreen" },
+
+        -- Focused window: tint the hyprbar toward the active border's lilac
+        -- (C4A7E7) instead of plain black. Same alpha as the unfocused
+        -- bar_color in settings.lua, so only the hue shifts.
+        { match = { focus = true }, ["hyprbars:bar_color"] = "rgba(2a1f3880)" },
     }
 
     for _, rule in ipairs(rules) do
