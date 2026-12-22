@@ -68,7 +68,7 @@ in
     "org/nemo/preferences" = {
       default-folder-viewer = "list-view";   # always list view
       show-location-entry = true;            # editable path, no breadcrumbs
-      show-hidden-files = true;              # start with dotfiles visible
+      show-hidden-files = false;              # start with dotfiles visible
 
       # remove toolbar buttons
       show-compact-view-icon-toolbar = false;
