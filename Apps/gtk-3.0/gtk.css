@@ -807,6 +807,17 @@ padding: 0;
 border: none;
 }
 
+/* black fade from all four sides to the center */
+/* black fade from all four sides, ending before the center */
+window.nemo-window.background,
+window.nemo-window.background:backdrop {
+    background-image:
+        linear-gradient(to right,  #000000 0%, rgba(0,0,0,0.65) 7.5%, rgba(0,0,0,0.35) 15%, rgba(0,0,0,0.12) 22.5%, rgba(0,0,0,0) 30%),
+        linear-gradient(to left,   #000000 0%, rgba(0,0,0,0.65) 7.5%, rgba(0,0,0,0.35) 15%, rgba(0,0,0,0.12) 22.5%, rgba(0,0,0,0) 30%),
+        linear-gradient(to bottom, #000000 0%, rgba(0,0,0,0.65) 7.5%, rgba(0,0,0,0.35) 15%, rgba(0,0,0,0.12) 22.5%, rgba(0,0,0,0) 30%),
+        linear-gradient(to top,    #000000 0%, rgba(0,0,0,0.65) 7.5%, rgba(0,0,0,0.35) 15%, rgba(0,0,0,0.12) 22.5%, rgba(0,0,0,0) 30%);
+}
+
 
 
 /* no rounded corners anywhere in Nemo */
