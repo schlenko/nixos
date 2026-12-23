@@ -68,7 +68,7 @@ section("config.decoration", function()
 
             blur = {
                 enabled = true,
-                size = 7,
+                size = 4,
                 passes = 4,
                 new_optimizations = true,
                 xray = false,
