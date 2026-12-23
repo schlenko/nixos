@@ -157,9 +157,9 @@ in
 fonts.fontconfig = {
   enable = true;
   defaultFonts = {
-    sansSerif = [ "IBM Plex Sans" ];
-    serif = [ "IBM Plex Serif" ];
-    monospace = [ "IBM Plex Mono" ];
+    sansSerif = [ "Manrope" ];
+    serif = [ "Manrope" ];
+    monospace = [ "Roboto Mono" ];
   };
 };
 
