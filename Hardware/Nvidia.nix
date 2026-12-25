@@ -13,7 +13,12 @@
     open = true;
     nvidiaSettings = true;
     powerManagement.enable = true;
-    powerManagement.finegrained = true;
+    # Fine-grained RTD3 runtime power management suspends the dGPU (D3cold)
+    # whenever nothing is offloaded to it. On this laptop the HDMI output is
+    # wired directly to the NVIDIA GPU, so a suspended GPU can't sense the
+    # cable or read EDID -> the port shows "disconnected" even with a
+    # monitor plugged in. Keep the GPU awake so hotplug detection works.
+    powerManagement.finegrained = false;
 
     prime = {
       offload = {

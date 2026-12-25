@@ -3,6 +3,12 @@ local section = require("modules.util").section
 section("env", function()
     hl.env("DOTS_VERSION", "2.3.26.4")
 
+    -- Hybrid graphics: Intel iGPU drives the internal panel (eDP-1), the
+    -- NVIDIA dGPU owns the physical HDMI port. Without this, wlroots only
+    -- opens the primary (Intel) DRM node and never sees HDMI-A-1 at all.
+    -- First device = primary renderer, rest = scanout-only secondary GPUs.
+    hl.env("WLR_DRM_DEVICES", "/dev/dri/by-path/pci-0000:00:02.0-card:/dev/dri/by-path/pci-0000:01:00.0-card")
+
     hl.env("GDK_BACKEND", "wayland,x11,*")
     hl.env("QT_QPA_PLATFORM", "wayland;xcb")
     hl.env("CLUTTER_BACKEND", "wayland")
