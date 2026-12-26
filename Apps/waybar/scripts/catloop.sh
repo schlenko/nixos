@@ -44,7 +44,7 @@ while true; do
   CPU_USAGE=$utilization
 
   SPEED=$(awk -v u="$CPU_USAGE" 'BEGIN {
-    printf "%.2f", 0.22 - (u * 0.10)
+    printf "%.2f", 0.22 - (u * 0.23)
   }')
 
   if (($(echo "$SPEED < 0.05" | bc -l))); then
