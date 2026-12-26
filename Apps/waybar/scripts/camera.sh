@@ -5,29 +5,24 @@ ICON="󰄀"
 # Find the USB camera's "authorized" node. The path differs per machine, and on
 # some machines (MIPI/IPU6 cameras) there is no USB node at all -> "not found".
 #
-# Note: a deauthorized device loses its interfaces in sysfs, so the video class
-# (0e) can only be matched while the camera is on. The product/manufacturer
-# strings survive deauthorization, so they are tried first.
+# A deauthorized device loses its child interfaces in sysfs, so neither the
+# live bInterfaceClass nor product/manufacturer name matching ("UVC Camera",
+# "Integrated Webcam", ... but plenty of devices - e.g. "Acer FHD User Facing"
+# - have no such hint at all) can be trusted once the camera is off. udev's
+# device database is the one place that still remembers the interface classes
+# of a deauthorized device (ID_USB_INTERFACES, cached from last enumeration),
+# so query that instead of sysfs/name heuristics - works regardless of on/off
+# state and regardless of how the vendor named the device.
 find_dev() {
-    local d
+    local d ifaces
 
-    for d in /sys/bus/usb/devices/*; do
+    for d in /sys/bus/usb/devices/*-*; do
+        case "$d" in *:*) continue ;; esac   # skip interface nodes (N-N:I.I)
         [ -e "$d/authorized" ] || continue
-        if grep -qiE 'camera|webcam' "$d/product" "$d/manufacturer" 2>/dev/null; then
-            printf '%s\n' "$d/authorized"
-            return 0
-        fi
-    done
-
-    # fallback: device owning a video-class interface (only visible when on)
-    for d in /sys/bus/usb/devices/*/bInterfaceClass; do
-        [ "$(cat "$d" 2>/dev/null)" = "0e" ] || continue
-        d=${d%/bInterfaceClass}       # .../3-7:1.0
-        d=${d%:*}                     # .../3-7
-        if [ -e "$d/authorized" ]; then
-            printf '%s\n' "$d/authorized"
-            return 0
-        fi
+        ifaces=$(udevadm info --path="$d" --property=ID_USB_INTERFACES --value 2>/dev/null)
+        case "$ifaces" in
+            *:0e*) printf '%s\n' "$d/authorized"; return 0 ;;
+        esac
     done
 
     return 1
