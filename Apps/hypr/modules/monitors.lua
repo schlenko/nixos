@@ -21,21 +21,11 @@ section("monitor", function()
     })
 end)
 
--- External monitor (HDMI, wired to the NVIDIA GPU) - plug and play:
--- "preferred" picks the monitor's own best mode via EDID instead of a
--- hardcoded resolution/refresh rate, so any display just works.
-section("monitor", function()
-    hl.monitor({
-        output = "HDMI-A-1",
-        mode = "preferred",
-        position = "auto-up",
-        scale = 1,
-    })
-end)
-
--- Fallback: disable HDMI-A-1 cleanly when nothing is plugged in, and treat
--- any other/future external output the same way (preferred mode, auto
--- placement) so new monitors on other ports work without editing this file.
+-- Any external monitor, on whatever port it lands on (HDMI, DP, USB-C...):
+-- a safety-net placement so it's never left disabled before the dynamic
+-- layout script (scripts/monitor-layout.sh, started from autostart.lua)
+-- picks its real mode/position/workspaces a moment later. Port-independent
+-- on purpose - see that script for why hardcoding a port name is the bug.
 section("monitor fallback", function()
     hl.monitor({
         output = "",
@@ -45,11 +35,10 @@ section("monitor fallback", function()
     })
 end)
 
--- Default workspace layout
+-- Default workspace layout: 1-4 always on the laptop panel. External
+-- monitors (5-9, or 5-7/8-10 with a second external) are bound dynamically
+-- by scripts/monitor-layout.sh since which port/name they show up on varies.
 section("workspace rules", function()
-    for i = 5, 10 do
-        hl.workspace_rule({ workspace = tostring(i), monitor = "HDMI-A-1" })
-    end
     for i = 1, 4 do
         hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1" })
     end
