@@ -128,6 +128,15 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  # virtualisation.libvirtd's virtchd service references pkgs.cloud-hypervisor
+  # in its PATH unconditionally (since a recent nixpkgs update), even though
+  # we only use libvirtd's qemu/kvm backend, not cloud-hypervisor itself.
+  # That version is flagged insecure (GHSA-v7p5-939x-236r); allowing it here
+  # just lets the build evaluate - we never actually run cloud-hypervisor guests.
+  nixpkgs.config.permittedInsecurePackages = [
+    "cloud-hypervisor-53.1"
+  ];
+
   system.stateVersion = "25.11";
 
   environment.systemPackages = with pkgs; [
