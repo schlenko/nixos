@@ -8,32 +8,27 @@
   ];
 
 
-    # Early in boot: if /var/lib/gpu-mode says "vfio", reserve the GPU for the VM.
+  # Early in boot: if /var/lib/gpu-mode says "vfio", reserve the GPU for the VM.
   # Anything else (including no file) = Nvidia, the GPU is left alone.
-  boot.initrd.systemd.services.gpu-mode-vfio = {
-    description = "Reserve GPU for VFIO if requested";
-    wantedBy = [ "initrd.target" ];
-    after = [ "initrd-root-fs.target" ];
-    before = [ "initrd-switch-root.target" ];
-    unitConfig.DefaultDependencies = false;
-    serviceConfig.Type = "oneshot";
-    script = ''
-      mode="$(cat /sysroot/var/lib/gpu-mode 2>/dev/null || true)"
-      echo "gpu-mode: requested='$mode'"
+  #
+  # NOTE: boot.initrd.systemd is disabled (see Hardware/boot-style.nix), so this
+  # must be a classic postMountCommands shell snippet, not a systemd initrd
+  # service -- boot.initrd.systemd.services is silently ignored whenever
+  # boot.initrd.systemd.enable = false, which made this a no-op before.
+  boot.initrd.postMountCommands = ''
+    mode="$(cat /mnt-root/var/lib/gpu-mode 2>/dev/null || true)"
+    echo "gpu-mode: requested='$mode'"
 
-      if [ "$mode" = vfio ]; then
-        for d in 0000:01:00.0 0000:01:00.1; do
-          if [ -e /sys/bus/pci/devices/$d/driver ]; then
-            echo $d > /sys/bus/pci/devices/$d/driver/unbind || echo "gpu-mode: unbind $d failed"
-          fi
-          echo vfio-pci > /sys/bus/pci/devices/$d/driver_override || echo "gpu-mode: override $d failed"
-          echo $d > /sys/bus/pci/drivers_probe || echo "gpu-mode: probe $d failed"
-        done
-      fi
-
-      exit 0
-    '';
-  };
+    if [ "$mode" = vfio ]; then
+      for d in 0000:01:00.0 0000:01:00.1; do
+        if [ -e /sys/bus/pci/devices/$d/driver ]; then
+          echo $d > /sys/bus/pci/devices/$d/driver/unbind || echo "gpu-mode: unbind $d failed"
+        fi
+        echo vfio-pci > /sys/bus/pci/devices/$d/driver_override || echo "gpu-mode: override $d failed"
+        echo $d > /sys/bus/pci/drivers_probe || echo "gpu-mode: probe $d failed"
+      done
+    fi
+  '';
 
   boot.initrd.kernelModules = [
     "vfio_pci"
