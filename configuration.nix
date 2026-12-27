@@ -236,6 +236,8 @@
     ltrace
     python3
     tcpdump
+
+    prismlauncher
    ];
 
   environment.localBinInPath = true;
